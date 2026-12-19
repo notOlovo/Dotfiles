@@ -18,6 +18,8 @@ theme/.config/theme/generated/
 sddm/cosmos/theme.conf
 # the "From wallpaper" palette — different for every image
 theme/.config/theme/palettes/wallpaper.conf
+# monitor layout — a per-machine choice (scripts/monitors.sh)
+hypr/.config/hypr/monitors.lua
 
 # ---- Junk ----
 __pycache__/

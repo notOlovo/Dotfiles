@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Theme menu (Rofi), opened by the Waybar icon.
+# Theme menu (Rofi; wallpapers — Quickshell), opened by the Waybar icon.
 #   menu.sh            — main menu
 #   menu.sh palette    — choose a palette
 #   menu.sh wallpaper  — choose a wallpaper from ~/dotfiles/wallpaper
@@ -13,8 +13,6 @@ fi
 dir=$(dirname "$(readlink -f "$0")")              # dotfiles/theme/.config/theme
 source "$dir/lang.sh"                             # t "English" "Русский"
 theme="$dir/theme.py"
-walls="$(readlink -f "$dir/../../..")/wallpaper"
-thumbs="${XDG_CACHE_HOME:-$HOME/.cache}/theme/thumbs"
 
 menu() {
     rofi -dmenu -i -markup-rows "$@"
@@ -61,27 +59,9 @@ palette() {
     fi
 }
 
+# The picker itself is a Quickshell popup: desktop/popups/WallpaperPopup.qml
 wallpaper() {
-    local f base sel
-    mkdir -p "$thumbs"
-
-    # 16:10 thumbnails — once per file, otherwise large PNGs slow Rofi down
-    sel=$(for f in "$walls"/*.{jpg,jpeg,png,webp}; do
-            [[ -f $f ]] || continue
-            base=$(basename "$f")
-            thumb="$thumbs/${base%.*}.jpg"
-            [[ -f $thumb && $thumb -nt $f ]] ||
-                magick "$f[0]" -thumbnail 320x200^ -gravity center -extent 320x200 -quality 85 "$thumb"
-            printf '%s\0icon\x1f%s\n' "$base" "$thumb"
-        done | menu -show-icons -p $'\U000F0E09 ' \
-            -theme-str 'window { width: 860px; }
-                        listview { columns: 3; lines: 3; spacing: 10px; }
-                        element { orientation: vertical; padding: 10px; spacing: 6px; }
-                        element-icon { size: 200px; horizontal-align: 0.5; }
-                        element-text { horizontal-align: 0.5; }') || exit 0
-
-    # The waypaper hook (on-wallpaper.sh) updates the "From wallpaper" palette and the login screen
-    waypaper --wallpaper "$walls/$sel" >/dev/null 2>&1 &
+    qs ipc -c desktop call popup toggle wallpaper
 }
 
 case $1 in

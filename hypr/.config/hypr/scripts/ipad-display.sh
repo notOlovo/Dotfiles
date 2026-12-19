@@ -83,16 +83,16 @@ show_on_ipad() {
     [[ $ws == "$old" ]] && return
 
     if hyprctl workspaces -j | jq -e --argjson i "$ws" 'any(.[]; .id == $i)' >/dev/null; then
-        hyprctl dispatch moveworkspacetomonitor "$ws" "$name" >/dev/null
-        hyprctl dispatch focusmonitor "$name" >/dev/null
-        hyprctl dispatch workspace "$ws" >/dev/null
+        hyprctl dispatch "hl.dsp.workspace.move({ workspace = $ws, monitor = \"$name\" })" >/dev/null
+        hyprctl dispatch "hl.dsp.focus({ monitor = \"$name\" })" >/dev/null
+        hyprctl dispatch "hl.dsp.focus({ workspace = $ws })" >/dev/null
     else
-        hyprctl dispatch focusmonitor "$name" >/dev/null
-        hyprctl dispatch workspace "$ws" >/dev/null
+        hyprctl dispatch "hl.dsp.focus({ monitor = \"$name\" })" >/dev/null
+        hyprctl dispatch "hl.dsp.focus({ workspace = $ws })" >/dev/null
     fi
     # The previous iPad workspace (if it has windows) goes back to the main screen
-    [[ -n $old ]] && hyprctl dispatch moveworkspacetomonitor "$old" "$home" >/dev/null 2>&1
-    hyprctl dispatch focusmonitor "$home" >/dev/null
+    [[ -n $old ]] && hyprctl dispatch "hl.dsp.workspace.move({ workspace = $old, monitor = \"$home\" })" >/dev/null 2>&1
+    hyprctl dispatch "hl.dsp.focus({ monitor = \"$home\" })" >/dev/null
 
     mkdir -p "${last%/*}"
     echo "$ws" > "$last"
@@ -104,7 +104,7 @@ up() {
     pkill -x sunshine && sleep 1
 
     hyprctl output create headless "$name" >/dev/null
-    hyprctl keyword monitor "$name, $mode, $position, $scale" >/dev/null
+    hyprctl eval "hl.monitor({ output = \"$name\", mode = \"$mode\", position = \"$position\", scale = $scale })" >/dev/null
     show_on_ipad "$ws"
 
     # The service needs the session environment to capture Wayland

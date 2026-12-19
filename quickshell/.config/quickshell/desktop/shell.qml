@@ -2,7 +2,7 @@
 //  QUICKSHELL — desktop widgets
 //  Run:      qs -c desktop
 //  Overlay:  qs ipc -c desktop call desktop toggle   (Win+D)
-//  Menus:    qs ipc -c desktop call popup toggle audio|network|bluetooth|clipboard|keys|launcher
+//  Menus:    qs ipc -c desktop call popup toggle audio|network|bluetooth|clipboard|keys|launcher|wallpaper
 // ==========================================
 import QtQuick
 import Quickshell
@@ -65,7 +65,7 @@ ShellRoot {
             color: "transparent"
 
             readonly property bool open: Popups.current !== ""
-            readonly property bool centered: ["clipboard", "keys", "launcher"].includes(shell.shownPopup)
+            readonly property bool centered: ["clipboard", "keys", "launcher", "wallpaper"].includes(shell.shownPopup)
 
             // Centered popups slightly dim the screen
             Rectangle {
@@ -108,7 +108,8 @@ ShellRoot {
                         bluetooth: bluetoothPopup,
                         clipboard: clipboardPopup,
                         keys: keysPopup,
-                        launcher: launcherPopup
+                        launcher: launcherPopup,
+                        wallpaper: wallpaperPopup
                     })[shell.shownPopup] ?? null
                     onLoaded: { closeAnim.stop(); openAnim.restart(); }
                 }
@@ -140,6 +141,7 @@ ShellRoot {
             Component { id: clipboardPopup; ClipboardPopup {} }
             Component { id: keysPopup;      KeysPopup {} }
             Component { id: launcherPopup;  LauncherPopup {} }
+            Component { id: wallpaperPopup; WallpaperPopup {} }
         }
     }
 

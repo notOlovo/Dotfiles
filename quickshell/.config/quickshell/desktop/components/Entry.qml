@@ -10,7 +10,7 @@ Rectangle {
     property bool active: false
     property bool selected: false
     property bool hoverable: true      // false — hover doesn't highlight (the mouse is "asleep")
-    readonly property bool hovered: hoverable && ma.containsMouse
+    readonly property bool hovered: hoverable && hover.hovered
     signal clicked()
 
     Layout.fillWidth: true
@@ -22,10 +22,12 @@ Rectangle {
     border.color: active ? Theme.alpha(Theme.blue, 0.5) : Theme.alpha(Theme.muted, 0.5)
     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
+    // Not MouseArea.containsMouse: buttons inside the row would steal the hover from it,
+    // and those shown only on hover would flicker
+    HoverHandler { id: hover }
+
     MouseArea {
-        id: ma
         anchors.fill: parent
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: e.clicked()
     }

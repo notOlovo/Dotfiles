@@ -19,7 +19,7 @@ if ! has_window; then
 fi
 
 if [[ $1 == show || $launched == 1 ]]; then
-    visible || hyprctl dispatch togglespecialworkspace telegram
+    visible || hyprctl dispatch 'hl.dsp.workspace.toggle_special("telegram")'
 else
-    hyprctl dispatch togglespecialworkspace telegram
+    hyprctl dispatch 'hl.dsp.workspace.toggle_special("telegram")'
 fi

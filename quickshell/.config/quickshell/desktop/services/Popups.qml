@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Which popup is open: "", "audio", "network", "bluetooth", "clipboard", "keys", "launcher"
+// Which popup is open: "", "audio", "network", "bluetooth", "clipboard", "keys", "launcher", "wallpaper"
 Singleton {
     id: root
 

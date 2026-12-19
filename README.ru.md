@@ -13,7 +13,7 @@ Hyprland-рабочий стол для Arch Linux: тёмная палитра,
 | Панель | Waybar |
 | Терминал / shell | Kitty, zsh + Starship, eza, bat, fzf, zoxide |
 | Уведомления | swaync |
-| Меню | Rofi (палитры и обои), wlogout (питание) |
+| Меню | Rofi (палитры), wlogout (питание) |
 | Обои | waypaper + swaybg |
 | Экран входа | своя тема SDDM «Cosmos» (Qt6) |
 
@@ -22,7 +22,7 @@ Hyprland-рабочий стол для Arch Linux: тёмная палитра,
 - **Система палитр.** Cosmos, Gruvbox, Monochrome, Catppuccin и «Из обоев» (собирается по текущей картинке). Переключаются из иконки в Waybar и сразу перекрашивают всё: Hyprland, Waybar, Kitty, Rofi, swaync, wlogout, zsh, Starship, GTK, Qt, Neovim, Quickshell и экран входа.
 - **Язык интерфейса** — русский или английский, одна строка в файле настроек (см. ниже).
 - **Виджеты на обоях** (Quickshell): часы со статьёй из ArchWiki, погода (Open-Meteo), календарь, ресурсы системы, плеер. `Win+D` поднимает их поверх окон. На маленьких мониторах раскладка уменьшается целиком.
-- **Свои всплывающие меню** вместо стандартных окон: звук, сеть, Bluetooth, буфер обмена. Ещё есть шпаргалка хоткеев (`Win+/`) и запускатель (`Win+A`: нечёткий поиск, частые приложения, открытые окна, `>команды`).
+- **Свои всплывающие меню** вместо стандартных окон: звук, сеть, Bluetooth, буфер обмена, обои. Ещё есть шпаргалка хоткеев (`Win+/`) и запускатель (`Win+A`: нечёткий поиск, частые приложения, открытые окна, `>команды`).
 - **OSD** громкости, яркости и микрофона. Предупреждения о батарее на 20, 10 и 5 %.
 - **Бездействие:** через 5 минут экран плавно тускнеет, через 10 — блокировка, через 30 — сон.
 - **Telegram** в выпадающем окне по `Win+G`. Работает в трее, уведомления приходят через swaync.
@@ -74,7 +74,7 @@ wlogout, swaync, Rofi, hyprlock и экран входа рендерятся з
 - **Quickshell** — `I18n.t("English", "Русский")` из [`services/I18n.qml`](quickshell/.config/quickshell/desktop/services/I18n.qml), который следит за `settings.conf`.
 - **Скрипты** — `source ~/.config/theme/lang.sh`, дальше `t "English" "Русский"`.
 - **Статичные конфиги** — шаблоны с `{{t:English|Русский}}`, их рендерит `theme.py`.
-- **Описания хоткеев** в шпаргалке — комментарии в `keybinds.conf` вида `# English | Русский`.
+- **Описания хоткеев** в шпаргалке — комментарии в `keybinds.lua` вида `-- English | Русский`.
 
 ## Структура
 
@@ -82,9 +82,9 @@ wlogout, swaync, Rofi, hyprlock и экран входа рендерятся з
 
 | Пакет | Куда | Что внутри |
 |---|---|---|
-| `hypr` | `~/.config/hypr` | `hyprland.conf`, `keybinds.conf`, `hypridle.conf`, `hyprlock.conf`, `scripts/` |
+| `hypr` | `~/.config/hypr` | `hyprland.lua`, `keybinds.lua`, `hypridle.conf`, `hyprlock.conf`, `scripts/` |
 | `quickshell` | `~/.config/quickshell` | `desktop/` (виджеты, меню, OSD) и `lock/` (экран блокировки) |
-| `waybar` | `~/.config/waybar` | стили, `scripts/` (плеер, буфер, перезапуск) |
+| `waybar` | `~/.config/waybar` | стили, `scripts/` (плеер, буфер, режим работы, перезапуск) |
 | `theme` | `~/.config/theme` | `theme.py`, `settings.conf`, `palettes/`, `templates/`, меню Rofi, хук смены обоев |
 | `kitty`, `rofi`, `swaync`, `wlogout`, `starship`, `fastfetch` | `~/.config/…` | конфиги приложений |
 | `zsh` | `~/.zshenv`, `~/.config/zsh` | `ZDOTDIR`, `.zshrc` |
@@ -144,9 +144,9 @@ wlogout, swaync, Rofi, hyprlock и экран входа рендерятся з
 
 | Что | Где |
 |---|---|
-| Монитор и масштаб | `hypr/.config/hypr/hyprland.conf`, раздел «Monitors» (сейчас `1.25`) |
+| Монитор и масштаб | `hypr/.config/hypr/hyprland.lua`, раздел «Monitors» (сейчас `1.25`) |
 | Город погоды | `quickshell/.config/quickshell/desktop/services/Weather.qml`: `city`, `lat`, `lon`, `tz` |
-| Программы в биндах | переменные `$terminal`, `$browser`, `$fileManager` в `hyprland.conf` |
+| Программы в биндах | переменные `terminal`, `browser`, `fileManager` в `keybinds.lua` |
 | Время бездействия | `hypr/.config/hypr/hypridle.conf` |
 | Иконки и курсор | `gtk/.config/gtk-3.0/settings.ini`, `qt/.config/qt*ct/qt*ct.conf` (Tela-circle-grey, Bibata-Modern-Ice) |
 

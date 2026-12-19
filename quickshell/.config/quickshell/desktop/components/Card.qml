@@ -14,7 +14,7 @@ Rectangle {
     implicitWidth: col.implicitWidth + pad * 2
     implicitHeight: col.implicitHeight + pad * 2
 
-    color: Theme.alpha(Theme.base, 0.72)
+    color: Theme.alpha(Theme.base, 0.86)
     radius: Theme.radius
     border.width: 1
     border.color: Theme.alpha(Theme.overlay, 0.9)

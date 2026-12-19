@@ -8,7 +8,7 @@
 dir=$1
 
 if [[ $dir == tile ]]; then
-    hyprctl dispatch settiled >/dev/null
+    hyprctl dispatch 'hl.dsp.window.float({ action = "disable" })' >/dev/null
     exit 0
 fi
 
@@ -36,6 +36,6 @@ case $dir in
     *) echo "usage: snap.sh left|right|top|bottom|max|tile" >&2; exit 1 ;;
 esac
 
-[[ $(hyprctl activewindow -j | jq -r '.floating') == true ]] || hyprctl dispatch setfloating >/dev/null
+[[ $(hyprctl activewindow -j | jq -r '.floating') == true ]] || hyprctl dispatch 'hl.dsp.window.float({ action = "enable" })' >/dev/null
 
-hyprctl --batch "dispatch resizeactive exact $w $h; dispatch moveactive exact $x $y" >/dev/null
+hyprctl eval "hl.dispatch(hl.dsp.window.resize({ x = $w, y = $h })); hl.dispatch(hl.dsp.window.move({ x = $x, y = $y }))" >/dev/null

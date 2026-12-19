@@ -5,8 +5,8 @@ import Quickshell.Io
 import qs.services
 import qs.components
 
-// Keybind cheatsheet. Source: ~/.config/hypr/keybinds.conf —
-// the comment above a group of binds becomes its description ("# English | Русский").
+// Keybind cheatsheet. Source: ~/.config/hypr/keybinds.lua —
+// the comment above a group of binds becomes its description ("-- English | Русский").
 Card {
     id: root
     title: I18n.t("keybinds", "горячие клавиши")
@@ -25,7 +25,7 @@ Card {
     }
 
     FileView {
-        path: Quickshell.env("HOME") + "/.config/hypr/keybinds.conf"
+        path: Quickshell.env("HOME") + "/.config/hypr/keybinds.lua"
         onLoaded: root.source = text()
     }
 
@@ -86,19 +86,22 @@ Card {
             const t = line.trim();
 
             if (t === "") { group = null; comment = ""; skipNext = false; continue; }
-            if (/^#\s*=+\s*$/.test(t)) { inHeader = !inHeader; continue; }        // file header
+            const cm = t.match(/^--\s*(.*)$/);                                   // Lua comment
+            const body = cm ? cm[1] : null;
+            if (cm && /^=+\s*$/.test(body)) { inHeader = !inHeader; continue; }  // file header
             if (inHeader) continue;
-            if (/^#\s*-{3,}\s*$/.test(t)) { skipNext = !skipNext; group = null; continue; }   // section frame
-            if (/^#\s*-{3,}/.test(t)) { group = null; comment = ""; continue; }  // "# ---- Section ----"
-            if (t.startsWith("#")) {
-                if (!skipNext) comment = cleanComment(t.replace(/^#\s*/, ""));
+            if (cm && /^-{3,}\s*$/.test(body)) { skipNext = !skipNext; group = null; continue; }   // section frame
+            if (cm && /^-{3,}/.test(body)) { group = null; comment = ""; continue; }  // "-- ---- Section ----"
+            if (cm) {
+                if (!skipNext) comment = cleanComment(body);
                 group = null;
                 continue;
             }
 
-            const m = t.match(/^bind\w*\s*=\s*(.*)$/);
+            // bind "MODS, KEY, dispatcher, args"  or  bind [[...]]
+            const m = t.match(/^bind\w*\s*(?:"(.*)"|\[\[(.*)\]\])\s*$/);
             if (!m) continue;
-            const parts = m[1].split(",").map(x => x.trim());
+            const parts = (m[1] ?? m[2]).split(",").map(x => x.trim());
             const mods = parts[0].split(/\s+/).filter(x => x).map(x => modNames[x] ?? x);
             const combo = mods.concat([keyNames[parts[1]] ?? parts[1]]);
             const name = actionName(parts[2], parts.slice(3).join(","));

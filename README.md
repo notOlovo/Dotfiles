@@ -13,7 +13,7 @@ recolored with one command and available in **English or Russian**.
 | Bar | Waybar |
 | Terminal / shell | Kitty, zsh + Starship, eza, bat, fzf, zoxide |
 | Notifications | swaync |
-| Menus | Rofi (palettes and wallpapers), wlogout (power) |
+| Menus | Rofi (palettes), wlogout (power) |
 | Wallpaper | waypaper + swaybg |
 | Login screen | custom SDDM theme "Cosmos" (Qt6) |
 
@@ -22,7 +22,7 @@ recolored with one command and available in **English or Russian**.
 - **Palette system.** Cosmos, Gruvbox, Monochrome, Catppuccin and "From wallpaper" (built from the current image). Switch from the Waybar icon and everything is recolored at once: Hyprland, Waybar, Kitty, Rofi, swaync, wlogout, zsh, Starship, GTK, Qt, Neovim, Quickshell and the login screen.
 - **Interface language** — English or Russian, one line in a settings file (see below).
 - **Desktop widgets** (Quickshell): a clock with an ArchWiki article, weather (Open-Meteo), calendar, system resources, media player. `Win+D` brings them above the windows. On small monitors the whole layout scales down.
-- **Custom popups** instead of stock windows: sound, network, Bluetooth, clipboard. Also a keybind cheatsheet (`Win+/`) and a launcher (`Win+A`: fuzzy search, frequent apps, open windows, `>commands`).
+- **Custom popups** instead of stock windows: sound, network, Bluetooth, clipboard, wallpapers. Also a keybind cheatsheet (`Win+/`) and a launcher (`Win+A`: fuzzy search, frequent apps, open windows, `>commands`).
 - **OSD** for volume, brightness and the microphone. Battery warnings at 20, 10 and 5 %.
 - **Idle:** the screen smoothly dims after 5 minutes, locks after 10, sleeps after 30.
 - **Telegram** in a dropdown window on `Win+G`. It lives in the tray; notifications go through swaync.
@@ -74,7 +74,7 @@ How it works:
 - **Quickshell** — `I18n.t("English", "Русский")` from [`services/I18n.qml`](quickshell/.config/quickshell/desktop/services/I18n.qml), which watches `settings.conf`.
 - **Shell scripts** — `source ~/.config/theme/lang.sh`, then `t "English" "Русский"`.
 - **Static configs** — templates with `{{t:English|Русский}}`, rendered by `theme.py`.
-- **Keybind descriptions** in the cheatsheet — comments in `keybinds.conf` written as `# English | Русский`.
+- **Keybind descriptions** in the cheatsheet — comments in `keybinds.lua` written as `-- English | Русский`.
 
 ## Layout
 
@@ -82,9 +82,9 @@ Each top-level folder is a Stow package and is laid out into `~` as is.
 
 | Package | Target | Contents |
 |---|---|---|
-| `hypr` | `~/.config/hypr` | `hyprland.conf`, `keybinds.conf`, `hypridle.conf`, `hyprlock.conf`, `scripts/` |
+| `hypr` | `~/.config/hypr` | `hyprland.lua`, `keybinds.lua`, `hypridle.conf`, `hyprlock.conf`, `scripts/` |
 | `quickshell` | `~/.config/quickshell` | `desktop/` (widgets, menus, OSD) and `lock/` (lock screen) |
-| `waybar` | `~/.config/waybar` | styles, `scripts/` (player, clipboard, restart) |
+| `waybar` | `~/.config/waybar` | styles, `scripts/` (player, clipboard, power profile, restart) |
 | `theme` | `~/.config/theme` | `theme.py`, `settings.conf`, `palettes/`, `templates/`, Rofi menu, wallpaper hook |
 | `kitty`, `rofi`, `swaync`, `wlogout`, `starship`, `fastfetch` | `~/.config/…` | app configs |
 | `zsh` | `~/.zshenv`, `~/.config/zsh` | `ZDOTDIR`, `.zshrc` |
@@ -144,9 +144,9 @@ Put your own images into `wallpaper/` — only the default one is tracked by git
 
 | What | Where |
 |---|---|
-| Monitor and scale | `hypr/.config/hypr/hyprland.conf`, "Monitors" section (now `1.25`) |
+| Monitor and scale | `hypr/.config/hypr/hyprland.lua`, "Monitors" section (now `1.25`) |
 | Weather city | `quickshell/.config/quickshell/desktop/services/Weather.qml`: `city`, `lat`, `lon`, `tz` |
-| Apps in the binds | `$terminal`, `$browser`, `$fileManager` in `hyprland.conf` |
+| Apps in the binds | `terminal`, `browser`, `fileManager` in `keybinds.lua` |
 | Idle timeouts | `hypr/.config/hypr/hypridle.conf` |
 | Icons and cursor | `gtk/.config/gtk-3.0/settings.ini`, `qt/.config/qt*ct/qt*ct.conf` (Tela-circle-grey, Bibata-Modern-Ice) |
 

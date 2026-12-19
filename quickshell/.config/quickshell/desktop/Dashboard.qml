@@ -13,15 +13,11 @@ Item {
     readonly property int cardWidth: 380     // all cards share one width
     readonly property int gap: 18
 
-    // The bottom row (calendar, player) fits between the columns: 3 cards + 2 gaps + margins
-    readonly property int minWidth: cardWidth * 3 + gap * 2 + marginSide * 2
+    // Two columns: the clock with its ArchWiki article on the left, cards on the right
+    readonly property int minWidth: clock.width + gap * 4 + cardWidth + marginSide * 2
+    readonly property real contentBottom: Math.max(rightColumn.y + rightColumn.height, clock.y + clock.height)
 
-    // Shared bottom line: the bottom of the right column, but the calendar never climbs onto the clock
-    // (weather without a connection is shorter — it used to pull the whole bottom row up)
-    readonly property real bottomLine: Math.max(rightColumn.y + rightColumn.height,
-                                                clock.y + clock.height + gap + calendar.height)
-
-    readonly property real fit: Math.min(1, width / minWidth, height / (bottomLine + marginBottom))
+    readonly property real fit: Math.min(1, width / minWidth, height / (contentBottom + marginBottom))
 
     Item {
         id: canvas
@@ -38,24 +34,7 @@ Item {
             y: root.marginTop
         }
 
-        // ---- Bottom left: calendar ----
-        CalendarCard {
-            id: calendar
-            revealDelay: 140
-            width: root.cardWidth
-            x: root.marginSide
-            y: root.bottomLine - height
-        }
-
-        // ---- Bottom center: player ----
-        PlayerCard {
-            revealDelay: 220
-            width: root.cardWidth
-            x: (canvas.width - width) / 2
-            y: root.bottomLine - height
-        }
-
-        // ---- Right: weather and system ----
+        // ---- Right: weather, system, player (the player shows only while something plays) ----
         Column {
             id: rightColumn
             x: canvas.width - width - root.marginSide
@@ -64,6 +43,7 @@ Item {
 
             WeatherCard   { width: root.cardWidth; revealDelay: 70 }
             ResourcesCard { width: root.cardWidth; revealDelay: 170 }
+            PlayerCard    { width: root.cardWidth; revealDelay: 260 }
         }
     }
 }

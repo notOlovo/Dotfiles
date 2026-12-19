@@ -60,6 +60,7 @@ backup_conflicts() {
 
 link() {
     say "Stow links"
+    hypr/.config/hypr/scripts/monitors.sh init      # hyprland.lua loads it if present
     backup_conflicts "${STOW[@]}" "${NOFOLD[@]}"
     stow -R -t "$HOME" "${STOW[@]}"
     stow -R --no-folding -t "$HOME" "${NOFOLD[@]}"

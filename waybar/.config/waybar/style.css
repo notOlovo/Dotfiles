@@ -76,6 +76,8 @@ tooltip label { color: @text; }
 #custom-tools,
 #custom-theme,
 #custom-clipboard,
+#custom-power-profile,
+#custom-monitors,
 #custom-notifications,
 #custom-ipad,
 #bluetooth,
@@ -97,6 +99,8 @@ tooltip label { color: @text; }
 #custom-tools:hover,
 #custom-theme:hover,
 #custom-clipboard:hover,
+#custom-power-profile:hover,
+#custom-monitors:hover,
 #custom-notifications:hover,
 #custom-ipad:hover,
 #bluetooth:hover,
@@ -123,6 +127,7 @@ tooltip label { color: @text; }
 #custom-notifications.dnd-notification,
 #custom-clipboard.empty,
 #custom-ipad.off,
+#custom-power-profile.unavailable,
 #bluetooth.off,
 #bluetooth.disabled,
 #network.disconnected,
@@ -168,6 +173,13 @@ window#waybar.empty #window {
 
 #custom-mpris.playing { color: @cyan; }
 
+/* Power profile: balanced stays quiet, the two extremes are tinted */
+#custom-power-profile.power-saver { color: @cyan; }
+#custom-power-profile.performance {
+    color: @violet;
+    text-shadow: 0 0 6px alpha(@violet, 0.7);
+}
+
 /* ---------- Anchor accents ---------- */
 #language { color: @violet; }
 
@@ -186,7 +198,7 @@ window#waybar.empty #window {
     text-shadow: 0 0 6px alpha(@rose, 0.8);
 }
 
-/* ---------- Tools drawer (palette, clipboard, iPad) ---------- */
+/* ---------- Tools drawer (Bluetooth, palette, clipboard, power profile, monitors, iPad) ---------- */
 /* While open, the drawer gets a soft background so it reads as one group */
 #group-tools {
     transition: all 350ms cubic-bezier(0.23, 1, 0.32, 1);

@@ -20,7 +20,6 @@
         "tray",
         "group/tools",
         "custom/notifications",
-        "bluetooth",
         "network",
         "pulseaudio",
         "battery",
@@ -32,8 +31,8 @@
     // Workspace numbers
     "hyprland/workspaces": {
         "format": "{id}",
-        "on-scroll-up":   "hyprctl dispatch workspace e-1",
-        "on-scroll-down": "hyprctl dispatch workspace e+1"
+        "on-scroll-up":   "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
     },
 
     "memory": {
@@ -100,7 +99,7 @@
         "spacing": 8
     },
 
-    // Tools drawer: one icon, hover — palette/wallpapers, clipboard and the iPad slide out.
+    // Tools drawer: one icon, hover — Bluetooth, palette/wallpapers, clipboard, power profile, monitors and the iPad slide out.
     // The leader glows while the second screen is on (same signal as custom/ipad).
     "group/tools": {
         "orientation": "inherit",
@@ -109,11 +108,11 @@
             "transition-left-to-right": false,
             "children-class": "tool"
         },
-        "modules": ["custom/tools", "custom/theme", "custom/clipboard", "custom/ipad"]
+        "modules": ["custom/tools", "bluetooth", "custom/theme", "custom/clipboard", "custom/power-profile", "custom/monitors", "custom/ipad"]
     },
 
     "custom/tools": {
-        "exec": "~/.config/hypr/scripts/ipad-display.sh status | jq -c '{text: \"󰀻\", class: .class, tooltip: \"{{t:Palette and wallpaper · clipboard · second screen|Палитра и обои · буфер обмена · второй экран}}\"}'",
+        "exec": "~/.config/hypr/scripts/ipad-display.sh status | jq -c '{text: \"󰀻\", class: .class, tooltip: \"{{t:Bluetooth · palette and wallpaper · clipboard · power profile · monitors · iPad|Bluetooth · палитра и обои · буфер обмена · режим работы · мониторы · iPad}}\"}'",
         "return-type": "json",
         "interval": 10,
         "signal": 9
@@ -126,12 +125,28 @@
         "on-click-right": "~/.config/theme/menu.sh wallpaper"
     },
 
+    "custom/monitors": {
+        "format": "󰍺",
+        "tooltip-format": "{{t:Monitors: which screen is primary|Мониторы: какой экран основной}}",
+        "on-click": "~/.config/hypr/scripts/monitors.sh"
+    },
+
     "custom/clipboard": {
         "exec": "~/.config/waybar/scripts/clipboard.sh",
         "return-type": "json",
         "interval": 5,
         "on-click":       "qs ipc -c desktop call popup toggle clipboard",
         "on-click-right": "~/.config/quickshell/desktop/scripts/clipboard.sh wipe"
+    },
+
+    // Power profile (power-profiles-daemon): saver / balanced / performance, refreshed by a signal
+    "custom/power-profile": {
+        "exec":           "~/.config/waybar/scripts/power-profile.sh",
+        "return-type":    "json",
+        "interval":       30,
+        "signal":         10,
+        "on-click":       "~/.config/waybar/scripts/power-profile.sh menu",
+        "on-click-right": "~/.config/waybar/scripts/power-profile.sh next"
     },
 
     "bluetooth": {

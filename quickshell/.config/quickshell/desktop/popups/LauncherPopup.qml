@@ -101,7 +101,7 @@ Card {
         { words: ["logout", "exit", "выйти"],   name: I18n.t("Log out", "Выйти из сессии"),         icon: 0xF0343, cmd: ["hyprctl", "dispatch", "exit"], danger: true },
         { words: ["reboot", "перезагрузка"],    name: I18n.t("Reboot", "Перезагрузка"),            icon: 0xF0709, cmd: ["systemctl", "reboot"], danger: true },
         { words: ["shutdown", "poweroff", "выключить"], name: I18n.t("Shut down", "Выключение"),   icon: 0xF0425, cmd: ["systemctl", "poweroff"], danger: true },
-        { words: ["wallpaper", "обои"],         name: I18n.t("Change wallpaper", "Сменить обои"),   icon: 0xF0E09, cmd: [Quickshell.env("HOME") + "/.config/theme/menu.sh", "wallpaper"] },
+        { words: ["wallpaper", "обои"],         name: I18n.t("Change wallpaper", "Сменить обои"),   icon: 0xF0E09, popup: "wallpaper" },
         { words: ["keys", "клавиши"],           name: I18n.t("Keybind cheatsheet", "Шпаргалка по клавишам"), icon: 0xF030C, popup: "keys" },
         { words: ["clipboard", "буфер"],        name: I18n.t("Clipboard", "Буфер обмена"),          icon: 0xF014C, popup: "clipboard" },
         { words: ["language en", "язык en", "english"], name: "Interface language: English",      icon: 0xF05CA, cmd: [Quickshell.env("HOME") + "/.config/theme/theme.py", "language", "en"] },
@@ -385,8 +385,12 @@ Card {
     }
 
     // ---------- Hint ----------
+    // Width 0 + fillWidth: the long command list wraps instead of pushing the card wider
     Txt {
-        Layout.alignment: Qt.AlignHCenter
+        Layout.fillWidth: true
+        Layout.preferredWidth: 0
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
         text: root.commandMode
             ? I18n.t("lock · suspend · logout · reboot · shutdown · wallpaper · palette <name> · language en|ru · keys · clipboard", "lock · suspend · logout · reboot · shutdown · wallpaper · palette <имя> · language en|ru · keys · clipboard")
             : I18n.t("↑↓←→ — select   ·   ↵ — run   ·   > — commands   ·   Esc — close", "↑↓←→ — выбор   ·   ↵ — запустить   ·   > — команды   ·   Esc — закрыть")
