@@ -181,7 +181,11 @@ window#waybar.empty #window {
 }
 
 /* ---------- Anchor accents ---------- */
-#language { color: @violet; }
+/* The layout is always shown in full: never ellipsized when the bar is crowded */
+#language {
+    color: @violet;
+    min-width: 44px;
+}
 
 #clock {
     color: @bright;

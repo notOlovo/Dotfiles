@@ -9,7 +9,7 @@ import sys
 ICONS = {"spotify": "\U000F04C7", "firefox": "\U000F0239"}
 DEFAULT = "\U000F075A"
 PAUSED = "\U000F03E4"
-MAX = 32
+MAX = 20
 
 
 def out(text="", tooltip="", cls=""):
